@@ -890,7 +890,87 @@
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//Question :
-// A digit string is considered good if the digits at even indices (0-based) are even digits (0, 2, 4, 6, 8) and the digits at odd indices are prime digits (2, 3, 5, 7).
 
-// Given an integer n, return the total number of good digit strings of length n. As the result may be large, return it modulo 109 + 7.
+// Highest occuring element
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// class Solution {
+// public:
+//     int mostFrequentElement(vector<int>& nums) {
+//         map <int, int> mp;
+        
+//         int s = nums.size();
+
+//         for(int i = 0 ; i < s ; i++){
+//             if(mp.find(nums[i]) == mp.end()){
+//                 mp.insert({nums[i], 1});
+//             }else{
+//                 mp[nums[i]]++ ; 
+//             }
+//         }
+//         int maxKey = 0;
+//         int times = 0;
+
+//         map <int, int> :: iterator itr;
+//         for(itr = mp.begin() ; itr != mp.end() ; itr++){
+//             if((*itr).second > times){
+//                 times = (*itr).second;
+//                 maxKey = (*itr).first;
+//             }
+//             else if((*itr).second == times){
+//                 times = (*itr).second;
+//                 maxKey = min(maxKey,(*itr).first);
+
+//             }
+//         }
+//         cout<<maxKey<<"\n";
+
+//     }
+// // };
+// int main(){
+//     //code
+// }
+
+/// sorting elements based on there frequency
+
+#include <bits/stdc++.h>
+using namespace std;
+
+
+class Solution{	
+	public:
+		vector<char> frequencySort(string& s){
+			map <char, int> mp;
+            int siz = s.length();
+            
+            for(int i = 0 ; i < siz ; i++){
+                if(mp.find(s[i]) != mp.end()){
+                    mp[s[i]]++;
+                } else{
+                    mp.insert({s[i], 1});
+                }
+            }
+
+            map <int, char> vecFreq;
+
+            
+            map <char, int> :: iterator itr;
+            for(itr = mp.begin() ; itr != mp.end()  ; itr++){
+                vecFreq.insert({(*itr).second, (*itr).first});
+            }
+            
+            map <int, char> :: iterator itrF;
+            vector <char> v;
+
+            for(itrF = vecFreq.begin() ; itrF != vecFreq.end() ; itrF++){
+                v.insert(v.begin(), (*itrF).second);
+            }
+
+            return v;
+
+                    
+
+
+		}
+};
