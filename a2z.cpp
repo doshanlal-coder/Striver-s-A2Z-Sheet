@@ -899,14 +899,14 @@
 // public:
 //     int mostFrequentElement(vector<int>& nums) {
 //         map <int, int> mp;
-        
+
 //         int s = nums.size();
 
 //         for(int i = 0 ; i < s ; i++){
 //             if(mp.find(nums[i]) == mp.end()){
 //                 mp.insert({nums[i], 1});
 //             }else{
-//                 mp[nums[i]]++ ; 
+//                 mp[nums[i]]++ ;
 //             }
 //         }
 //         int maxKey = 0;
@@ -934,43 +934,127 @@
 
 /// sorting elements based on there frequency
 
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// class Solution{
+// 	public:
+// 		vector<char> frequencySort(string& s){
+// 			map <char, int> mp;
+//             int siz = s.length();
+
+//             for(int i = 0 ; i < siz ; i++){
+//                 if(mp.find(s[i]) != mp.end()){
+//                     mp[s[i]]++;
+//                 } else{
+//                     mp.insert({s[i], 1});
+//                 }
+//             }
+
+//             map <int, char> vecFreq;
+
+//             map <char, int> :: iterator itr;
+//             for(itr = mp.begin() ; itr != mp.end()  ; itr++){
+//                 vecFreq.insert({(*itr).second, (*itr).first});
+//             }
+
+//             map <int, char> :: iterator itrF;
+//             vector <char> v;
+
+//             for(itrF = vecFreq.begin() ; itrF != vecFreq.end() ; itrF++){
+//                 v.insert(v.begin(), (*itrF).second);
+//             }
+
+//             return v;
+
+// 		}
+// };
+
 #include <bits/stdc++.h>
 using namespace std;
 
+// class Solution{
+// 	public:
+// 		bool anagramStrings(string &s,string &t){
+// 			//your code goes here
+//             if(s.length()!= t.length()) return false;
+//             map <char, int> mp;
+//             for(int i = 0 ; i < s.length() ; i++){
+//                 mp[s[i]]++;
+//                 mp[t[i]]--;
+//             }
+//             bool check = true;
+//             for(auto itr: mp){
+//                 if((itr).second != 0){
+//                     check = false;
+//                     break;
+//                 }
+//             }
+//             return check;
+// 		}
+// };
+// class Solution {
+// public:
+//     bool isomorphicString(string s, string t) {
+//     	//your code goes here
+//         if(s.length() != t.length()) return false;
 
-class Solution{	
-	public:
-		vector<char> frequencySort(string& s){
-			map <char, int> mp;
-            int siz = s.length();
-            
-            for(int i = 0 ; i < siz ; i++){
-                if(mp.find(s[i]) != mp.end()){
-                    mp[s[i]]++;
-                } else{
-                    mp.insert({s[i], 1});
+//         map <char, int> mp1;
+//         map <char, int> mp2;
+
+//         vector <int> v1;
+//         vector <int> v2;
+
+//         for(int i = 0 ; i < s.length() ; i++){
+//             mp1[s[i]]++;
+//             mp2[t[i]]++;
+//         }
+//         for(auto itr1 : mp1){
+//             v1.push_back(itr1.second);
+//         }
+//         for(auto itr2: mp2){
+//             v2.push_back(itr2.second);
+//         }
+//         sort(v1.begin(), v1.end());
+//         sort(v2.begin(), v2.end());
+//         for(int i = 0 ; i < v1.size() ; i++){
+//             if(v1[i] != v2[i]){
+//                 return false;
+//             }
+//         }
+//         return true;
+//     }
+// };
+
+#include <bits/stdc++.h>
+using namespace std;
+
+class ListNode{
+  public:
+    int data;
+    ListNode *next;
+    ListNode() : data(0), next(nullptr) {}
+    ListNode(int x) : data(x), next(nullptr) {}
+    ListNode(int x, ListNode *next) : data(x), next(next) {}
+};
+
+
+class Solution {
+    public:
+        ListNode* deleteNodeWithValueX(ListNode* &head, int X) {
+            //your code goes here
+            if(head == nullptr) return head;
+            else if(head->data == X){
+                head = head->next;
+            }else{
+                
+                ListNode *temp = head;
+                while(temp->next != nullptr and temp->next->data != X){
+                    temp = temp->next;
                 }
+                temp->next = temp->next->next;
             }
 
-            map <int, char> vecFreq;
-
-            
-            map <char, int> :: iterator itr;
-            for(itr = mp.begin() ; itr != mp.end()  ; itr++){
-                vecFreq.insert({(*itr).second, (*itr).first});
-            }
-            
-            map <int, char> :: iterator itrF;
-            vector <char> v;
-
-            for(itrF = vecFreq.begin() ; itrF != vecFreq.end() ; itrF++){
-                v.insert(v.begin(), (*itrF).second);
-            }
-
-            return v;
-
-                    
-
-
-		}
+            return head;
+        }
 };
